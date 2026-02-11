@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WashWatch — Wash Trading Intelligence Brief</title>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --surface: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-dim: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      --orange: #f97316;
+      --yellow: #eab308;
+      --green: #22c55e;
+      --blue: #3b82f6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .logo span { color: var(--text); }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .powered-by {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    .powered-by a { color: var(--blue); text-decoration: none; }
+    .powered-by a:hover { text-decoration: underline; }
+
+    /* Risk Banner */
+    .risk-banner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .risk-banner.low { background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.3); }
+    .risk-banner.elevated { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.3); }
+    .risk-banner.high { background: rgba(249, 115, 22, 0.08); border-color: rgba(249, 115, 22, 0.3); }
+    .risk-banner.critical { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+
+    .risk-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .risk-banner.low .risk-indicator { background: var(--green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.5); }
+    .risk-banner.elevated .risk-indicator { background: var(--accent); box-shadow: 0 0 8px rgba(245, 158, 11, 0.5); }
+    .risk-banner.high .risk-indicator { background: var(--orange); box-shadow: 0 0 8px rgba(249, 115, 22, 0.5); }
+    .risk-banner.critical .risk-indicator { background: var(--red); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); animation: pulse 1.5s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .risk-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .risk-banner.low .risk-label { color: var(--green); }
+    .risk-banner.elevated .risk-label { color: var(--accent); }
+    .risk-banner.high .risk-label { color: var(--orange); }
+    .risk-banner.critical .risk-label { color: var(--red); }
+
+    .risk-text { font-size: 0.85rem; color: var(--text); }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
+    }
+
+    /* Analysis */
+    .analysis {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .analysis h2 {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .analysis p {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .findings {
+      list-style: none;
+      padding: 0;
+    }
+
+    .findings li {
+      padding: 0.4rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .findings li:last-child { border-bottom: none; }
+    .findings li::before { content: "→ "; color: var(--accent); }
+
+    /* Signals */
+    .signals-header {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .signal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 0.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .signal-card:hover { border-color: var(--accent); }
+
+    .signal-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .severity-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .severity-badge.critical { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    .severity-badge.high { background: rgba(249, 115, 22, 0.15); color: var(--orange); }
+    .severity-badge.medium { background: rgba(234, 179, 8, 0.15); color: var(--yellow); }
+    .severity-badge.low { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+
+    .signal-time {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .signal-entities {
+      font-size: 0.7rem;
+      color: var(--blue);
+      background: rgba(59, 130, 246, 0.1);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+    }
+
+    .signal-body {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .signal-sources {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .signal-sources a {
+      color: var(--muted);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .signal-sources a:hover { color: var(--accent); }
+
+    /* Methodology */
+    .methodology {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .methodology h2 {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .methodology p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .method-item {
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.75rem;
+    }
+
+    .method-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .method-item span { color: var(--muted); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--blue); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 1rem; }
+      .logo { font-size: 1.6rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Wash<span>Watch</span></div>
+      <div class="tagline">Weekly Wash Trading Intelligence Brief</div>
+      <div class="powered-by">
+        Powered by <a href="https://rapidapi.com/CPWatch/api/cpw-tracker" target="_blank">CPW Tracker API</a>
+        · AI analysis via <a href="https://docs.github.com/en/github-models" target="_blank">GitHub Models</a>
+      </div>
+    </header>
+
+    <div id="risk-banner" class="risk-banner low">
+      <div class="risk-indicator"></div>
+      <div>
+        <div class="risk-label" id="risk-label">Loading...</div>
+        <div class="risk-text" id="risk-text"></div>
+      </div>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="total-signals">—</div>
+        <div class="stat-label">Signals</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="critical-count">—</div>
+        <div class="stat-label">Critical</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="high-count">—</div>
+        <div class="stat-label">High</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="period-days">—</div>
+        <div class="stat-label">Day Window</div>
+      </div>
+    </div>
+
+    <div class="analysis" id="analysis-section" style="display:none;">
+      <h2>AI Analysis</h2>
+      <p id="analysis-summary"></p>
+      <ul class="findings" id="findings-list"></ul>
+    </div>
+
+    <div class="signals-header">Signals Feed</div>
+    <div id="signals-container">
+      <div class="empty-state">Loading signals...</div>
+    </div>
+
+    <div class="methodology">
+      <h2>Detection Methodology</h2>
+      <p>WashWatch monitors social and industry signals related to wash trading, fake volume, and market manipulation across cryptocurrency exchanges and DeFi protocols.</p>
+      <div class="method-grid">
+        <div class="method-item">
+          <strong>Volume-Volatility Correlation</strong>
+          <span>Low correlation (&lt;0.4) between volume and price volatility suggests artificial trading</span>
+        </div>
+        <div class="method-item">
+          <strong>Benford's Law Analysis</strong>
+          <span>K-S test deviation from expected first-digit distribution flags synthetic data</span>
+        </div>
+        <div class="method-item">
+          <strong>Time-of-Trade Patterns</strong>
+          <span>Coefficient of variation &lt;0.5 in trade timing indicates bot activity</span>
+        </div>
+        <div class="method-item">
+          <strong>Buy/Sell Ratio Anomalies</strong>
+          <span>Ratios outside 0.4-0.6 range or unnatural steadiness during volatility</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        Generated <span id="generated-at">—</span>
+        · <a href="https://github.com/joshua-deng/washwatch">Source Code</a>
+        · Built on <a href="https://github.com/1712n/product-kit-template">Product Kit Template</a>
+      </p>
+      <p style="margin-top: 0.5rem;">
+        Data from <a href="https://rapidapi.com/CPWatch/api/cpw-tracker">CPW Tracker</a>
+        · Analysis by <a href="https://docs.github.com/en/github-models">GitHub Models</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    async function loadData() {
+      try {
+        const res = await fetch('data/events.json')
+        if (!res.ok) throw new Error('Failed to load data')
+        const data = await res.json()
+        render(data)
+      } catch (err) {
+        document.getElementById('signals-container').innerHTML =
+          '<div class="empty-state">Unable to load data. Check back later.</div>'
+      }
+    }
+
+    function formatTime(ts) {
+      const d = new Date(ts)
+      const now = new Date()
+      const diffMs = now - d
+      const diffH = Math.floor(diffMs / 3600000)
+      const diffD = Math.floor(diffMs / 86400000)
+
+      if (diffH < 1) return 'just now'
+      if (diffH < 24) return `${diffH}h ago`
+      if (diffD < 7) return `${diffD}d ago`
+
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    }
+
+    function extractSources(summary) {
+      const parts = summary.split('Sources:\n')
+      const text = parts[0].trim()
+      const sources = []
+      if (parts[1]) {
+        const lines = parts[1].split('\n')
+        for (const line of lines) {
+          const match = line.match(/https?:\/\/\S+/)
+          if (match) sources.push(match[0])
+        }
+      }
+      return { text, sources }
+    }
+
+    function render(data) {
+      // Risk banner
+      const banner = document.getElementById('risk-banner')
+      const level = data.analysis?.riskLevel || 'low'
+      banner.className = `risk-banner ${level}`
+      document.getElementById('risk-label').textContent = `${level} risk`
+      document.getElementById('risk-text').textContent = data.analysis?.summary || ''
+
+      // Stats
+      const signals = data.signals || []
+      document.getElementById('total-signals').textContent = data.totalSignals || signals.length
+      document.getElementById('critical-count').textContent = signals.filter(s => s.severity === 'critical').length
+      document.getElementById('high-count').textContent = signals.filter(s => s.severity === 'high').length
+      document.getElementById('period-days').textContent = data.periodDays || 7
+
+      // Analysis
+      if (data.analysis?.keyFindings?.length > 0) {
+        document.getElementById('analysis-section').style.display = ''
+        document.getElementById('analysis-summary').textContent = data.analysis.summary
+        const list = document.getElementById('findings-list')
+        list.innerHTML = ''
+        for (const finding of data.analysis.keyFindings) {
+          const li = document.createElement('li')
+          li.textContent = finding
+          list.appendChild(li)
+        }
+      }
+
+      // Signals
+      const container = document.getElementById('signals-container')
+      if (signals.length === 0) {
+        container.innerHTML = '<div class="empty-state">No wash trading signals detected this week. Markets appear healthy.</div>'
+        return
+      }
+
+      container.innerHTML = ''
+      for (const signal of signals) {
+        const { text, sources } = extractSources(signal.eventSummary || '')
+        const card = document.createElement('div')
+        card.className = 'signal-card'
+        card.innerHTML = `
+          <div class="signal-meta">
+            <span class="severity-badge ${signal.severity || 'low'}">${signal.severity || 'low'}</span>
+            <span class="signal-time">${formatTime(signal.timestamp)}</span>
+            ${signal.entities ? `<span class="signal-entities">${signal.entities}</span>` : ''}
+          </div>
+          <div class="signal-body">${text}</div>
+          ${sources.length > 0 ? `
+            <div class="signal-sources">
+              ${sources.map(s => `<a href="${s}" target="_blank" rel="noopener">${new URL(s).hostname}</a>`).join(' · ')}
+            </div>
+          ` : ''}
+        `
+        container.appendChild(card)
+      }
+
+      // Generated timestamp
+      if (data.generatedAt) {
+        document.getElementById('generated-at').textContent = formatTime(data.generatedAt)
+      }
+    }
+
+    loadData()
+    // Auto-refresh every 5 minutes
+    setInterval(loadData, 300000)
+  </script>
+</body>
+</html>

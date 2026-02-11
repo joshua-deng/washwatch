@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-02-11T10:00:00.000Z",
+  "periodDays": 7,
+  "totalSignals": 3,
+  "analysis": {
+    "summary": "Three wash trading and market manipulation signals detected this week across centralized exchanges. Patterns suggest continued use of artificial volume inflation on mid-tier exchanges, with one notable case involving coordinated spoofing activity.",
+    "riskLevel": "elevated",
+    "keyFindings": [
+      "Mid-tier exchanges continue to show signs of artificial volume inflation",
+      "Coordinated spoofing detected across multiple trading pairs",
+      "DeFi protocols showing improved market integrity compared to CEX counterparts"
+    ]
+  },
+  "signals": [
+    {
+      "timestamp": "2026-02-09T14:22:00.000Z",
+      "entities": "crypto exchanges",
+      "topic": "wash trading",
+      "eventSummary": "Analysis of on-chain data reveals suspected wash trading patterns on multiple mid-tier centralized exchanges, with volume anomalies detected in BTC/USDT and ETH/USDT pairs showing statistical deviation from Benford's Law.\nSources:\n- https://example.com/placeholder",
+      "severity": "high",
+      "_query": "crypto exchanges / wash trading"
+    },
+    {
+      "timestamp": "2026-02-08T09:15:00.000Z",
+      "entities": "DeFi protocols",
+      "topic": "market manipulation",
+      "eventSummary": "Coordinated spoofing activity detected on decentralized exchanges involving layered buy orders that are systematically cancelled before execution.\nSources:\n- https://example.com/placeholder",
+      "severity": "medium",
+      "_query": "DeFi protocols / market manipulation"
+    },
+    {
+      "timestamp": "2026-02-06T18:45:00.000Z",
+      "entities": "crypto exchanges",
+      "topic": "fake volume",
+      "eventSummary": "Independent audit finds significant volume discrepancies on three unnamed exchanges, with reported volumes exceeding verified on-chain settlement by over 400%.\nSources:\n- https://example.com/placeholder",
+      "severity": "high",
+      "_query": "crypto exchanges / fake volume"
+    }
+  ]
+}
